@@ -1,17 +1,19 @@
 # Contract-Driven Development (CDD)
 
+> **Archived.** Superseded by a lighter tiered approach.
+
 A methodology where analysis comes first, then contracts, then implementation.
 
 ## What is CDD?
 
 CDD enforces a disciplined development flow:
 
-1. **Analyze the reference** ???,??EUR? Before anything, get micro-detail perception of what you're building toward
-2. **Write a contract** ???,??EUR? Define requirements and tests grounded in the analysis
-3. **Implement against it** ???,??EUR? Build code that makes the tests pass
-4. **Compare output to baseline** ???,??EUR? Same analysis tool on output vs reference
-5. **Iterate with precision** ???,??EUR? Deviations are exact, fixes are targeted
-6. **Freeze when stable** ???,??EUR? Lock the contract, changes require version bumps
+1. **Analyze the reference** - Before anything, get micro-detail perception of what you're building toward
+2. **Write a contract** - Define requirements and tests grounded in the analysis
+3. **Implement against it** - Build code that makes the tests pass
+4. **Compare output to baseline** - Same analysis tool on output vs reference
+5. **Iterate with precision** - Deviations are exact, fixes are targeted
+6. **Freeze when stable** - Lock the contract, changes require version bumps
 
 The analysis is the foundation. The contract references it. The implementation fulfills it.
 
@@ -35,9 +37,9 @@ If a reference doesn't exist, create one (wireframe, sketch, example file). If a
 ### Why the hard gate?
 
 Human descriptions are imprecise:
-- "The spacing looks off" ???EUR ?EUR(TM) Which spacing? By how much?
-- "Match the original form" ???EUR ?EUR(TM) What are the exact dimensions?
-- "Make it sound warm" ???EUR ?EUR(TM) What frequencies? What characteristics?
+- "The spacing looks off" -> Which spacing? By how much?
+- "Match the original form" -> What are the exact dimensions?
+- "Make it sound warm" -> What frequencies? What characteristics?
 
 Analysis tools provide precision:
 - "Element R2_5 at (418, 523) is 127x21pt"
@@ -76,14 +78,14 @@ This precision eliminates guesswork and enables targeted iteration.
 +---------------------------------------------------------------------------------+
 ```
 
-1. **Analyze reference** ???,??EUR? Tool extracts structure at micro-detail level
-2. **Baseline** ???,??EUR? Tool output becomes the spec
-3. **Contract** ???,??EUR? Requirements reference specific baseline values
-4. **Implement** ???,??EUR? Build toward the contract
-5. **Analyze output** ???,??EUR? Same tool on what you built
-6. **Compare** ???,??EUR? Deviations from baseline are the feedback
-7. **Iterate** ???,??EUR? Fix specific deviations until acceptable
-8. **Done** ???,??EUR? Human signs off
+1. **Analyze reference** - Tool extracts structure at micro-detail level
+2. **Baseline** - Tool output becomes the spec
+3. **Contract** - Requirements reference specific baseline values
+4. **Implement** - Build toward the contract
+5. **Analyze output** - Same tool on what you built
+6. **Compare** - Deviations from baseline are the feedback
+7. **Iterate** - Fix specific deviations until acceptable
+8. **Done** - Human signs off
 
 ---
 
@@ -374,18 +376,18 @@ Recommended layout:
 
 ```
 my-project/
-???EUR??"???EUR??,????EUR??,? analysis/
-???EUR??EUR?   ???EUR??"???EUR??,????EUR??,? baseline/           # Analysis of reference artifact
-???EUR??EUR?   ???EUR??EUR????EUR??,????EUR??,? output/             # Analysis of generated output
-???EUR??"???EUR??,????EUR??,? reference/
-???EUR??EUR?   ???EUR??EUR????EUR??,????EUR??,? original.pdf        # The reference artifact
-???EUR??"???EUR??,????EUR??,? contracts/
-???EUR??EUR?   ???EUR??"???EUR??,????EUR??,? project.yaml
-???EUR??EUR?   ???EUR??EUR????EUR??,????EUR??,? component_a.yaml
-???EUR??"???EUR??,????EUR??,? src/
-???EUR??EUR?   ???EUR??EUR????EUR??,????EUR??,? component_a.py
-???EUR??EUR????EUR??,????EUR??,? output/
-    ???EUR??EUR????EUR??,????EUR??,? generated.pdf       # What you built
+├── analysis/
+│   ├── baseline/           # Analysis of reference artifact
+│   └── output/             # Analysis of generated output
+├── reference/
+│   └── original.pdf        # The reference artifact
+├── contracts/
+│   ├── project.yaml
+│   └── component_a.yaml
+├── src/
+│   └── component_a.py
+└── output/
+    └── generated.pdf       # What you built
 ```
 
 ---
